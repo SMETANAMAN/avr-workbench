@@ -15,3 +15,8 @@
 Обновление: измените файлы в репозитории и дождитесь публикации Pages. Tilda менять не нужно, если URL неизменен.
 
 Ограничение: функциональное ядро сохранено без изменений; это не полный аппаратный эмулятор AVR.
+
+## 2.3.0-alpha — Foundation, patch 1
+
+Run `node tests/core.test.cjs` from the project root (no dependencies).
+CPU and HEX parser extracted into classic scripts sharing state with app.js; this is an intermediate architecture, not independent CPU instances. Tests exercise actual extracted CPU code with a simplified GPIO fixture. No reference AVR comparison or browser regression test yet. Instruction-count pacing is not hardware clock timing. The component model and ASM editor remain unchanged. Deploy to a development branch first.
