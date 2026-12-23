@@ -23,3 +23,6 @@ CPU and HEX parser extracted into classic scripts sharing state with app.js; thi
 
 ### Foundation 02
 Instruction cycle counter for supported instructions; scheduler remains instructions/s. Stack call/return bounds and exact bit instruction trace labels.
+
+## 2.4 alpha.1 — Workspace
+Near-black interface, separate firmware and component panels, schematic controls, debugger tabs.
