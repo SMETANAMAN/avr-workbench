@@ -29,3 +29,6 @@ Near-black interface, separate firmware and component panels, schematic controls
 
 ### Workspace 02 — 2.4.0-alpha.2
 Visible simulation status, instruction and cycle counters, live device controls above the schematic.
+
+## Assembly 2.5 alpha.1
+Local two-pass subset assembler, ASM editor, syntax highlighting, import/export. No includes, macros or arithmetic expressions. JSON still stores HEX, not ASM.
