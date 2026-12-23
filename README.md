@@ -26,3 +26,6 @@ Instruction cycle counter for supported instructions; scheduler remains instruct
 
 ## 2.4 alpha.1 — Workspace
 Near-black interface, separate firmware and component panels, schematic controls, debugger tabs.
+
+### Workspace 02 — 2.4.0-alpha.2
+Visible simulation status, instruction and cycle counters, live device controls above the schematic.
