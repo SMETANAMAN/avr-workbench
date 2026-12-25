@@ -1,0 +1,12 @@
+// Independent comparison; requires GNU AVR binutils on PATH.
+const {spawnSync}=require('node:child_process'),fs=require('node:fs'),os=require('node:os'),path=require('node:path'),assert=require('node:assert/strict');const {assemble}=require('../core/assembler.js');
+const lines=[];for(const op of ['mov','add','adc','sub','sbc','cp','cpc','and','eor','or','cpse'])for(const d of [0,15,16,31])for(const r of [0,15,16,31])lines.push(`${op} r${d},r${r}`);
+for(const op of ['ldi','cpi','sbci','subi','ori','andi'])for(const r of [16,23,31])for(const k of [0,15,16,127,255])lines.push(`${op} r${r},${k}`);
+for(const op of ['com','neg','swap','inc','asr','lsr','ror','dec','push','pop'])for(const r of [0,15,16,31])lines.push(`${op} r${r}`);
+for(const a of [0,15,16,31,32,63])for(const r of [0,16,31])lines.push(`in r${r},${a}`,`out ${a},r${r}`);
+for(const op of ['cbi','sbic','sbi','sbis'])for(const a of [0,15,31])for(const b of [0,7])lines.push(`${op} ${a},${b}`);
+for(const op of ['sbrc','sbrs'])for(const r of [0,31])for(const b of [0,7])lines.push(`${op} r${r},${b}`);
+for(const a of [0,96,223])for(const r of [0,31])lines.push(`lds r${r},${a}`,`sts ${a},r${r}`);
+lines.push('nop','ret');for(const op of ['rjmp','rcall','brcs','breq','brmi','brvs','brlt','brhs','brts','brie','brcc','brne','brpl','brvc','brge','brhc','brtc','brid']){const i=lines.length;lines.push(`back${i}: nop`,`${op} back${i}`,`${op} forward${i}`,`forward${i}: nop`)}
+const dir=fs.mkdtempSync(path.join(os.tmpdir(),'avr-verify-'));function run(cmd,args){const r=spawnSync(cmd,args,{cwd:dir,encoding:'utf8'});if(r.error)throw r.error;if(r.status!==0)throw Error(cmd+': '+r.stderr);}
+try{fs.writeFileSync(path.join(dir,'test.s'),'.text\n'+lines.join('\n')+'\n');run('avr-as',['-mmcu=attiny2313','-o','test.o','test.s']);run('avr-ld',['-m','avr25','-Ttext=0','-o','test.elf','test.o']);run('avr-objcopy',['-O','binary','-j','.text','test.elf','test.bin']);const expected=fs.readFileSync(path.join(dir,'test.bin'));const actual=Buffer.concat(assemble(lines.join('\n')).hex.split('\n').filter(l=>l.slice(7,9)==='00').map(l=>Buffer.from(l.slice(9,-2),'hex')));assert.equal(actual.length,expected.length);for(let i=0;i<actual.length;i++)assert.equal(actual[i],expected[i],`Flash byte 0x${i.toString(16)}`);console.log(`GNU verification passed: ${lines.length} instructions, ${actual.length} bytes`)}finally{fs.rmSync(dir,{recursive:true,force:true})}

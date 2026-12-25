@@ -32,3 +32,6 @@ Visible simulation status, instruction and cycle counters, live device controls 
 
 ## Assembly 2.5 alpha.1
 Local two-pass subset assembler, ASM editor, syntax highlighting, import/export. No includes, macros or arithmetic expressions. JSON still stores HEX, not ASM.
+
+## Engine 01 — verification
+Run `node --test tests/*.test.cjs` for regression and fixed opcode vectors. Run `node tests/verify-gnu.cjs` with GNU AVR binutils (`avr-as`, `avr-ld`, `avr-objcopy`) on PATH for independent comparison on ATtiny2313. The GNU test uses the shared syntax subset, not AVRASM directives. It compares linked Flash bytes, not HEX formatting. This is not full ISA certification or CPU execution validation.
